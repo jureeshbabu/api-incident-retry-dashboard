@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Incident &amp; Retry Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>API Incident &amp; Retry Dashboard</h1>
+    <p class="subtitle">Track downstream API health, incidents, and retry attempts in one place.</p>
+  </div>
+  <span class="badge">Build with Codex</span>
+</header>
+
+<main class="container">
+  <section class="stats" id="stats" aria-label="Summary statistics"></section>
+
+  <section class="card">
+    <h2>Add incident</h2>
+    <form id="incident-form">
+      <label>Service
+        <select id="service" required></select>
+      </label>
+      <label>Title
+        <input id="title" type="text" placeholder="e.g. Payment API returning 502" required maxlength="90">
+      </label>
+      <label>Severity
+        <select id="severity">
+          <option>Low</option>
+          <option selected>Medium</option>
+          <option>High</option>
+          <option>Critical</option>
+        </select>
+      </label>
+      <label>Status
+        <select id="status">
+          <option value="down">Down</option>
+          <option value="degraded" selected>Degraded</option>
+          <option value="up">Up</option>
+        </select>
+      </label>
+      <button type="submit" class="primary">Add incident</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="row between">
+      <h2>Incidents</h2>
+      <div class="filters" role="group" aria-label="Filter by status">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="up">Up</button>
+        <button class="filter" data-filter="degraded">Degraded</button>
+        <button class="filter" data-filter="down">Down</button>
+        <button class="filter" data-filter="resolved">Resolved</button>
+      </div>
+    </div>
+    <div id="incident-list" class="incident-list"></div>
+    <p id="empty" class="empty" hidden>No incidents match this filter. Nice and quiet.</p>
+  </section>
+
+  <section class="card">
+    <h2>Services</h2>
+    <div id="service-list" class="service-grid"></div>
+  </section>
+</main>
+
+<footer>Built by Kolli Jureesh Babu · Java Backend Developer · Spring Boot · Microservices · Kafka · REST APIs</footer>
+<script src="app.js"></script>
+</body>
+</html>
