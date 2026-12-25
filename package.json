@@ -1,0 +1,1 @@
+{"name":"api-incident-retry-dashboard","version":"1.0.0","description":"API incident tracking and retry dashboard - GeeksforGeeks Build with Codex","main":"server.js","scripts":{"start":"node server.js","test":"node --test"},"engines":{"node":">=18"},"license":"MIT"}

@@ -1,45 +1,54 @@
 # API Incident & Retry Dashboard
 
-A single-page dashboard for tracking downstream API health, incidents, and retry attempts — the kind of internal tool a backend team uses when integrations start failing at 2 AM.
+[![CI](https://github.com/jureeshbabu/api-incident-retry-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/jureeshbabu/api-incident-retry-dashboard/actions/workflows/ci.yml)
 
-Built for **GeeksforGeeks Build with Codex** (25 Dec 2026) by **Kolli Jureesh Babu**, Java Backend Developer (Spring Boot · Microservices · Kafka · REST APIs).
+A dashboard for backend teams to track downstream API health, incidents, and
+retry attempts — the internal tool you want when integrations fail at 2 AM.
+
+Built by **Kolli Jureesh Babu** (Java Backend Developer · Spring Boot ·
+Microservices · Kafka · REST APIs) for the **GeeksforGeeks x OpenAI Build
+with Codex Challenge** (workshop 25 Dec 2026).
+
+**Live demo:** pending GitHub Pages enablement · **Repo:** https://github.com/jureeshbabu/api-incident-retry-dashboard
 
 ## Features
+- Service health board (up/degraded/down derived live from open incidents)
+- Add incident with validation (service, title, severity, status)
+- Retry tracking (`Retry +1`, running total), mark resolved, status filters
+- Stats strip, seed data, `localStorage` persistence, XSS-escaped rendering
+- **Backend REST API** (zero-dependency Node): health, services, stats,
+  incidents list/create/retry/resolve with proper 400/404 handling
 
-- **Service health board** — Customer, Order, Payment Gateway, Notification, Inventory, and Auth services, each derived live as **up / degraded / down** from its open incidents
-- **Add incident** — service, title, severity (Low–Critical), and status
-- **Retry tracking** — one-click `Retry +1` per incident, with a running total
-- **Mark resolved** — closes the incident and restores service health
-- **Filter by status** — All / Up / Degraded / Down / Resolved
-- **Stats strip** — total, open, resolved, total retries, services up
-- **Seed data** so the demo is alive on first load, persisted in `localStorage`
-
-## Tech stack
-
-Plain HTML, CSS, and vanilla JavaScript — no build step, no dependencies. State is kept in `localStorage`.
-
-## How to run
-
-Open `index.html` in any browser, or serve the folder:
-
-```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
+## Architecture
+```mermaid
+flowchart LR
+  UI[Browser UI<br/>index.html + app.js] --> Core[lib/core.js<br/>shared domain logic]
+  API[Node server.js<br/>REST /api/*] --> Core
+  Core --> Tests[node:test<br/>9 tests]
+  CI[GitHub Actions] --> Tests
 ```
+Production evolution: Spring Boot API, Kafka `incident-created/resolved`
+events, Resilience4j circuit-breaker health checks, Redis health cache,
+MySQL incident history, Docker/Kubernetes with actuator health.
 
-## Architecture notes
+## Run
+```bash
+npm start        # http://localhost:8000
+npm test         # 9 tests
+docker build -t api-incident-retry-dashboard . && docker run -p 8000:8000 api-incident-retry-dashboard
+```
+Or open `index.html` directly / host statically (GitHub Pages).
 
-The UI mirrors how I'd build this in production with my usual stack:
+## API
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/health` | `{status:"UP"}` |
+| GET | `/api/services` | services with derived status |
+| GET | `/api/stats` | totals, retries, services up |
+| GET | `/api/incidents?filter=down` | filtered incidents |
+| POST | `/api/incidents` | create (validated, 201/400) |
+| POST | `/api/incidents/:id/retry` | increment retries |
+| POST | `/api/incidents/:id/resolve` | resolve incident |
 
-- **Spring Boot REST API** for incidents (`POST /incidents`, `PATCH /incidents/{id}/resolve`, `POST /incidents/{id}/retry`)
-- **Kafka** events (`incident-created`, `incident-resolved`) so downstream teams get notified without polling
-- **Resilience4j** circuit breaker + retry on the health-check calls to each downstream service
-- **Redis** cache for the service-health summary, **MySQL** for incident history
-- **Docker + Kubernetes** deployment with actuator health endpoints
-
-## What I'd add next
-
-- Incident trend chart (incidents per day, MTTR)
-- Webhook/Slack alerts on Critical incidents
-- Auth and role-based access (viewer vs. on-call engineer)
-- Auto-retry scheduler with exponential backoff instead of manual retry clicks
+See `AGENTS.md` for agent workflow, `PROJECT_STATUS.md` for challenge
+status, and `evidence/` for the Codex Evidence Pack.
