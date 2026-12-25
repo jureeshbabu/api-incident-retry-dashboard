@@ -15,10 +15,10 @@ Workshop PR (separate): https://github.com/JayanGupta/ShopLedger/pull/692
 - [x] Evidence pack drafted in `evidence/` (honest, no fabricated proof)
 
 ## Pending
-- [ ] Push latest commits to GitHub (browser upload / git auth)
-- [ ] Enable GitHub Pages (free) and verify live URL, add to README + form
-- [ ] Real dashboard screenshot + 60-90s demo video
-- [ ] Codex Evidence Pack upload file assembled for the form
+- [x] Pushed to GitHub (8 commits, CI green)
+- [x] GitHub Pages live https://jureeshbabu.github.io/api-incident-retry-dashboard/
+- [x] Demo video evidence/demo-video.mp4 (2:24 captioned); [ ] real browser screenshots (parent browser)
+- [x] Evidence pack assembled in evidence/; FINAL_SUBMISSION_CHECKLIST.md created
 - [ ] Final submission — requires Kolli's personal approval before submitting
 
 ## Blockers
